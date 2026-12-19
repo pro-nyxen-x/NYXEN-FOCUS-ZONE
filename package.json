@@ -1,0 +1,45 @@
+{
+  "name": "al-shamal-codex",
+  "productName": "AL-SHAMAL CODEX",
+  "version": "1.0.0",
+  "description": "AL-SHAMAL CODEX - Local-first development environment (HTML, Python, C++)",
+  "author": "NYXEN TEAM",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.52.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.nyxen.alshamalcodex",
+    "productName": "AL-SHAMAL CODEX",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AL-SHAMAL CODEX"
+    }
+  }
+}

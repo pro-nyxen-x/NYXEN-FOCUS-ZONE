@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self' blob:" />
+  <title>AL-SHAMAL CODEX</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&lt;/&gt;</span>
+      <span class="brand-name">AL-SHAMAL CODEX</span>
+    </div>
+    <button id="theme-toggle" class="btn ghost" type="button">فاتح / داكن</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <button class="nav-item active" data-page="editor" type="button">المحرر</button>
+      <button class="nav-item" data-page="languages" type="button">مدير اللغات</button>
+      <button class="nav-item" data-page="about" type="button">حول المطورين</button>
+    </nav>
+
+    <main class="content">
+      <!-- Editor page -->
+      <section id="page-editor" class="page active">
+        <div class="toolbar">
+          <button id="btn-new" class="btn" type="button">جديد</button>
+          <button id="btn-open" class="btn" type="button">فتح ملف</button>
+          <button id="btn-folder" class="btn" type="button">فتح مجلد</button>
+          <button id="btn-save" class="btn" type="button">حفظ</button>
+          <select id="lang-pick" class="select" title="لغة الملف الجديد">
+            <option value="python">Python</option>
+            <option value="cpp">C++</option>
+            <option value="html">HTML</option>
+          </select>
+          <span class="spacer"></span>
+          <button id="btn-run" class="btn primary" type="button">تشغيل (F5)</button>
+          <button id="btn-build" class="btn" type="button">بناء / فحص</button>
+          <button id="btn-stop" class="btn danger" type="button" disabled>إيقاف (Shift+F5)</button>
+        </div>
+
+        <div class="workspace">
+          <aside class="explorer">
+            <div class="panel-title">المستكشف</div>
+            <div id="explorer" class="tree"></div>
+          </aside>
+
+          <div class="editor-col">
+            <div id="tabs" class="tabs"></div>
+            <div id="editor-host" class="editor-host"></div>
+
+            <section class="output-panel">
+              <div class="output-head">
+                <span>المخرجات</span>
+                <button id="btn-clear" class="btn small" type="button">مسح</button>
+              </div>
+              <pre id="output" class="output"></pre>
+              <form id="stdin-form" class="stdin">
+                <input id="stdin" class="input" type="text" placeholder="مدخلات البرنامج (Standard Input)" dir="ltr" />
+                <button class="btn small" type="submit">إرسال</button>
+              </form>
+            </section>
+          </div>
+        </div>
+
+        <div id="status" class="statusbar">جاهز</div>
+      </section>
+
+      <!-- Languages page -->
+      <section id="page-languages" class="page scroll">
+        <h1>مدير اللغات والمترجمات</h1>
+        <p class="muted">يتم البحث عن المترجمات تلقائياً في PATH ومساراته المعروفة. إذا لم تُكتشف، حدد المسار يدوياً.</p>
+        <p class="muted">اللغات المدعومة: HTML و Python و C++ فقط. تشغيل C++ يحتاج g++ أو clang++ (على Windows ثبّت MinGW-w64).</p>
+        <button id="btn-refresh-langs" class="btn" type="button">إعادة الفحص</button>
+        <table class="info-table lang-table">
+          <thead>
+            <tr><th>اللغة</th><th>الحالة</th><th>الإصدار</th><th>المسار</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody id="lang-body"></tbody>
+        </table>
+        <p id="lang-msg" class="muted"></p>
+      </section>
+
+      <!-- About page -->
+      <section id="page-about" class="page scroll">
+        <h1>ABOUT DEVELOPERS &amp; PROJECT OWNERS</h1>
+
+        <h2>PROJECT INFORMATION</h2>
+        <table class="info-table">
+          <tr><th>Project Name</th><td>AL-SHAMAL CODEX</td></tr>
+          <tr><th>Project Type</th><td>All-in-One Development Environment</td></tr>
+          <tr><th>Platform</th><td>Windows Desktop</td></tr>
+          <tr><th>Operating Mode</th><td>Local / Offline</td></tr>
+          <tr><th>Version</th><td>1.0.0</td></tr>
+          <tr><th>Developed &amp; Organized By</th><td>NYXEN TEAM</td></tr>
+          <tr><th>Team Leader</th><td>NYX-SHIHAB</td></tr>
+          <tr><th>Project Affiliation</th><td>RUSSIAN-GANGBOYS TECH</td></tr>
+        </table>
+
+        <h2>NYXEN TEAM</h2>
+        <h3>TEAM ROLES</h3>
+        <table class="info-table">
+          <tr><th>NYX-SHIHAB</th><td>Team Leader</td></tr>
+          <tr><th>NYX-DRAKULLA</th><td>Technical Director</td></tr>
+          <tr><th>NYX DABAB</th><td>UI/UX Designer</td></tr>
+          <tr><th>NYX-MR BEEN</th><td>Software Developer</td></tr>
+          <tr><th>NYX-77</th><td>Quality Assurance</td></tr>
+          <tr><th>NYX-TZO</th><td>Systems Engineer</td></tr>
+          <tr><th>NYX-BATATES</th><td>Project Coordinator</td></tr>
+          <tr><th>NYX-MANAR</th><td>Documentation Manager</td></tr>
+          <tr><th>NYX-ADOOLA</th><td>Frontend Developer</td></tr>
+          <tr><th>NYX-LOGIN</th><td>Backend Developer</td></tr>
+          <tr><th>NYX-LOLA</th><td>Content &amp; Interface Designer</td></tr>
+          <tr><th>NYX-7ABOBA</th><td>Testing Specialist</td></tr>
+          <tr><th>NYX-404</th><td>Tools &amp; Extensions Manager</td></tr>
+          <tr><th>NYX-CYPER</th><td>Security &amp; Privacy Coordinator</td></tr>
+          <tr><th>NYX-NO1</th><td>Project Researcher</td></tr>
+          <tr><th>NYX-MR X</th><td>Development Support</td></tr>
+        </table>
+        <p class="muted">هذه أدوار تنظيمية مقترحة للفريق، ويجب السماح بتعديلها مستقبلاً.</p>
+
+        <h2>PROJECT AFFILIATION</h2>
+        <p>A Branch of: <strong>RUSSIAN-GANGBOYS TECH</strong></p>
+
+        <h2>COPYRIGHT NOTICE</h2>
+        <p class="copyright">"جميع الحقوق محفوظة لدى طلاب كلية الشمال للعلوم الطبية والتكنولوجيا، قسم تقنية المعلومات، فريق NYXEN."</p>
+        <p class="copyright-en">ALL RIGHTS RESERVED © NYXEN TEAM</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Monaco editor loader (from node_modules, works offline) -->
+  <script src="../../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
