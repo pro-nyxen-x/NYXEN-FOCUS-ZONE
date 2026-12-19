@@ -19,11 +19,12 @@
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.nyxen.alshamalcodex",
-    "productName": "AL-SHAMAL CODEX",
-    "directories": {
-      "output": "dist"
-    },
+  "appId": "com.nyxen.alshamalcodex",
+  "productName": "AL-SHAMAL CODEX",
+  "publish": null,
+  "directories": {
+    "output": "dist"
+  },
     "files": [
       "src/**/*",
       "resources/**/*",
